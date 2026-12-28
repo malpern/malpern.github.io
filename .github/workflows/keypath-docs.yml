@@ -58,6 +58,15 @@ jobs:
             || { echo "::error::Built site no longer points at malpern.github.io/KeyPath"; exit 1; }
           test -d _site/KeyPath/offline-help || { echo "::error::offline-help missing"; exit 1; }
 
+      - name: Include the static M2 Scheduler guides
+        uses: actions/checkout@v4
+        with:
+          path: guides
+          sparse-checkout: m2-scheduler
+          persist-credentials: false
+
+      - run: cp -R guides/m2-scheduler _site/m2-scheduler
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

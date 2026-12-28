@@ -65,7 +65,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: guides
-          sparse-checkout: m2-scheduler
           persist-credentials: false
 
       - run: cp -R guides/m2-scheduler _site/m2-scheduler

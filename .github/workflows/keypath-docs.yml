@@ -39,6 +39,9 @@ jobs:
           path: keypath-docs
           persist-credentials: false
 
+      # Create the parent as the runner before the Jekyll container writes KeyPath.
+      - run: mkdir -p _site
+
       # The same builder GitHub's legacy Pages build used for this site (the
       # github-pages gem), so the pages come out exactly as they did before.
       - name: Build like GitHub Pages
